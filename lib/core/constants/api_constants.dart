@@ -1,16 +1,22 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 /// Constantes liées à l'API BadWallet.
 ///
 /// ⚠️ IMPORTANT — choix de la base URL selon la cible :
-/// - Émulateur Android : `localhost` du PC = `10.0.2.2`
-/// - Téléphone physique (USB/WiFi) : mettre l'IP locale du PC, ex. `192.168.1.10`
-/// - Navigateur Web / Desktop : `localhost`
-///
-/// Modifiez simplement [host] ci-dessous selon votre cas.
+/// - Émulateur Android : `localhost` du PC = `10.0.2.2` (choisi automatiquement)
+/// - Navigateur Web / Desktop : `localhost` (choisi automatiquement)
+/// - Téléphone physique (USB/WiFi) : mettre l'IP locale du PC dans [physicalDeviceHost]
+///   et basculer [host] dessus si besoin.
 class ApiConstants {
   ApiConstants._();
 
-  /// Hôte du backend. `10.0.2.2` = alias émulateur Android vers le `localhost` du PC.
-  static const String host = '10.0.2.2';
+  /// Adresse à utiliser sur un téléphone physique (IP locale du PC sur le WiFi).
+  static const String physicalDeviceHost = '192.168.1.3';
+
+  /// Hôte du backend, choisi selon la plateforme :
+  /// - Web/Desktop  → `localhost`
+  /// - Android      → `10.0.2.2` (alias émulateur vers le `localhost` du PC)
+  static String get host => kIsWeb ? 'localhost' : '10.0.2.2';
 
   /// Port de la BadWallet API (Spring Boot).
   static const int port = 8080;
